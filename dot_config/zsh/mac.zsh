@@ -35,7 +35,7 @@ alias rg='rg --no-ignore-vcs'
 alias cleands='find . \( -name ".DS_Store" -o -name "._*" \) -type f -delete'
 alias dcub='docker compose up -d --build'
 alias update='brew update && brew upgrade && brew cleanup' # Adapted for Mac
-alias wakepve='wakeonlan -i 10.0.0.255 34:5a:60:37:15:3f'
+alias wakepve='wakeonlan -i 10.77.10.255 34:5a:60:37:15:3f'
 alias pve='ssh pve'
 alias yt="yt-dlp -f 'bestvideo[ext=mp4][height<=1080]+bestaudio[ext=m4a]/best[ext=mp4][height<=1080]' --merge-output-format mp4"
 alias yta="yt-dlp -f bestaudio --extract-audio --audio-format mp3 --audio-quality 0"
