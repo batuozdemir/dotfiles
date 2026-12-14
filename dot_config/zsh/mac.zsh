@@ -194,5 +194,9 @@ export FZF_ALT_C_COMMAND="fd --type=d --hidden --no-ignore-vcs --strip-cwd-prefi
 # zoxide's `zi` uses the same eza preview ({2..}: zoxide passes "score path").
 export _ZO_FZF_OPTS="--height 40% --layout=reverse --border --preview 'eza --tree --color=always {2..} | head -200'"
 
-# --- Pi coding agent, always inside its srt sandbox (setup: workbench/local-ai/pi/) ---
+# --- Pi coding agent, always inside its nono sandbox (setup: workbench/local-ai/pi/) ---
 alias pis="$HOME/Workspace/workbench/local-ai/pi/pi-sandboxed"
+
+# --- agy: ~/.local/bin/agy (projects/agent-sandbox-check/agy-shim) runs before the real one
+# and denies it every secret-looking file in the current folder. Not a function here: cmux
+# replaces any `agy` function with its own wrapper at the first prompt. ---
