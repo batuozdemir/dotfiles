@@ -1,12 +1,13 @@
 # dotfiles
 
 The chezmoi source tree for the shell and tmux config of the managed Linux fleet
-(`general-lxc`, `phora-lxc`, the VPSes and every box the bootstrap pipeline builds). It is
+(`general-lxc`, `phora-lxc`, the VPSes and every box the bootstrap pipeline builds), and
+for the Claude Code settings of an assistant's account (`claude_profile`, README). It is
 its own git repo (remote: a private GitHub repo named dotfiles) and the single source
 for those files. Split out of `script-server-bootstrap` on 2026-09-02; the copy left there
 is frozen.
 
-status: last change 9f4d1b2 (2026-12-14, `mac.zsh`: `wakepve` broadcasts to the new LAN 10.77.10.255 after the router swap (adbf121), and the Mac's hand edits adopted into the source (nono sandbox note, `agy` comment) so an apply no longer erases them; pushed, applied to the Mac, `chezmoi diff` empty afterwards); before it 1804148 (2026-11-17, Mac-only `pis` alias); the new Mac joined the source 2026-11-12 (Mac-only `mac.zsh`, `.zprofile`, darwin blocks; Linux renders unchanged except the shared Claude Code aliases), pushed to GitHub 2026-11-12 (d0c65e5; the new Mac clones from there); never applied to the old Mac; fleet hosts get the aliases at their next apply; before that, last fleet change 4aa7f74 (global git ignore `~/.config/git/ignore`, applied to phora-lxc only on 2026-10-12; other hosts get it with their next apply), before it 6a1b715 (tmux global env drops cmux's `CMUX_TUI_*` vars, applied to the fleet 2026-10-09); cleanup of host drift is infra backlog #120; only open item is Batu's own Groq key rotation, which the assistant never chases; see README "Open work"
+status: last change 8824556 (2026-12-18, Claude Code settings for an assistant's account: `claude_profile` none | agent, scope `none`, `dot_claude/`; Linux render unchanged for the four older scopes; pushed; applied only to the `claude` account on vps-oci-1; other machines stay on `none` and see a one-time "config file template has changed" warning); before it 9f4d1b2 (2026-12-14, `mac.zsh`: `wakepve` broadcasts to the new LAN 10.77.10.255 after the router swap (adbf121), and the Mac's hand edits adopted into the source (nono sandbox note, `agy` comment) so an apply no longer erases them; pushed, applied to the Mac, `chezmoi diff` empty afterwards); before it 1804148 (2026-11-17, Mac-only `pis` alias); the new Mac joined the source 2026-11-12 (Mac-only `mac.zsh`, `.zprofile`, darwin blocks; Linux renders unchanged except the shared Claude Code aliases), pushed to GitHub 2026-11-12 (d0c65e5; the new Mac clones from there); never applied to the old Mac; fleet hosts get the aliases at their next apply; before that, last fleet change 4aa7f74 (global git ignore `~/.config/git/ignore`, applied to phora-lxc only on 2026-10-12; other hosts get it with their next apply), before it 6a1b715 (tmux global env drops cmux's `CMUX_TUI_*` vars, applied to the fleet 2026-10-09); cleanup of host drift is infra backlog #120; only open item is Batu's own Groq key rotation, which the assistant never chases; see README "Open work"
 
 ## Rules that cause harm if unknown
 
@@ -48,7 +49,11 @@ status: last change 9f4d1b2 (2026-12-14, `mac.zsh`: `wakepve` broadcasts to the 
 - Traps (2026-11-17, pis alias): on the Mac chezmoi reads its own clone
   `~/.local/share/chezmoi`, not this folder: commit and push here, then pull there. That
   pull and `chezmoi apply` failed sandboxed (`.git/FETCH_HEAD`, `chezmoistate.boltdb`).
-- Scope (`minimal | lean | standard | full`) is chosen at `chezmoi init` and gates Oh My
+- `~/.claude/settings.json` is never a whole managed file: Claude Code writes it itself.
+  Only `dot_claude/modify_settings.json` touches it, and only on an account whose init
+  chose a `claude_profile`. No token or key goes into that template; the repo answers on
+  GitHub without credentials (measured 2026-12-18).
+- Scope (`none | minimal | lean | standard | full`) is chosen at `chezmoi init` and gates Oh My
   Zsh, p10k and tmux. Do not assume tmux exists on a `minimal` or `lean` box.
 
 ## Before doing X, read Y

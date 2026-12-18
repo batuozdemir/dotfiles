@@ -153,6 +153,13 @@ why — don't reorder.
   recipe and delete it from the archived group vars file named above. Measured 2026-10-10: this repo's `dot_config/zsh/exports.zsh` contains none
   of these variable names (`grep -c` = 0), so nothing here needs a change. Never open,
   print or grep the values of any key file.
+- **Tools for an assistant's account (Batu's idea, 2026-12-18):** the `agent` profile
+  could also install what a Claude account needs (the way `minimal` installs the shell
+  tools). Today it installs nothing; `uv` is the first candidate (41 MB on vps-oci-1).
+  Add it when a task on such an account first needs it.
+- **Bootstrap does not do this yet:** the `claude` account on vps-oci-1 was initialised by
+  hand on 2026-12-18 (`infra/hosts/vps-oci-1/host.md`). The bootstrap `dotfiles` role
+  loops only over the human account; a new assistant account needs the same two env vars.
 - **Someday:** decide whether `tools/` gets a dotfiles manager (chezmoi or stow) of its
   own, once the manual deploy-script juggling starts to hurt.
 - **Stale text:** the intro points to a "zsh-ai API key" section that no longer exists
