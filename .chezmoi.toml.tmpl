@@ -1,12 +1,14 @@
 # chezmoi configuration — this file is a TEMPLATE that chezmoi renders into the
 # real config (~/.config/chezmoi/chezmoi.toml) when you run `chezmoi init`.
 #
-# It decides ONE thing: the install scope. Resolution order:
+# It decides the install scope. Resolution order:
 #   1. the DOTFILES_SCOPE env var, if set  (this is how the Ansible role passes it)
 #   2. otherwise, an interactive prompt     (when you run `chezmoi init` by hand)
 #   3. otherwise, the default "standard"     (non-interactive with no env var)
 #
 # scope mirrors bootstrap.sh's --minimal/--standard/--full (+ 'lean' for Alpine):
+#   none     = no shell config at all: for an account that gets only the Claude Code
+#              files below (an assistant's account); set by env var, never prompted
 #   minimal  = bare zsh + modern-CLI tools, no Oh My Zsh / p10k / tmux
 #   lean     = minimal + 4 small zsh plugins sourced directly (no omz); the
 #              lightweight Alpine default — see roles/alpine_base
@@ -20,6 +22,15 @@
 {{-     $scope = "standard" -}}
 {{-   end -}}
 {{- end }}
+{{- /* Claude Code files (~/.claude/settings.json keys, ~/.claude/CLAUDE.md): only on
+       an account whose init names a profile in DOTFILES_CLAUDE_PROFILE. Unset = keep
+       what this machine already has, else "none" (chezmoi never touches ~/.claude).
+       Profiles: README "Claude Code settings". */ -}}
+{{- $claude := env "DOTFILES_CLAUDE_PROFILE" -}}
+{{- if eq $claude "" -}}
+{{-   $claude = get . "claude_profile" | default "none" -}}
+{{- end }}
 
 [data]
     scope = {{ $scope | quote }}
+    claude_profile = {{ $claude | quote }}

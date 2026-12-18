@@ -8,6 +8,17 @@
 {{ if or (eq .scope "minimal") (eq .scope "lean") }}
 .config/tmux
 {{ end }}
+# scope none = no shell config and no installers at all (an account that gets only
+# the Claude Code files). Scripts are ignored by their target names.
+{{ if eq .scope "none" }}
+.zshenv
+.config
+*-install-*.sh
+{{ end }}
+# Claude Code files only where the account's init chose a profile.
+{{ if eq .claude_profile "none" }}
+.claude
+{{ end }}
 # Mac-only files.
 {{ if ne .chezmoi.os "darwin" }}
 .config/zsh/mac.zsh

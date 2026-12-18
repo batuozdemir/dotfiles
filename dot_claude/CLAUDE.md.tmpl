@@ -1,0 +1,17 @@
+# Machine rules: {{ .chezmoi.hostname }}, account `{{ .chezmoi.username }}`
+
+This file comes from Batu's dotfiles repo (chezmoi). Do not edit it on this machine.
+
+- This is one of Batu's servers and it runs other services. You work in the
+  `{{ .chezmoi.username }}` account, an unprivileged account made for an AI assistant.
+  Your working area is this home directory. Anything outside it (other accounts, system
+  files, containers, services) you may read where the account is allowed to, and change
+  only when Batu asks for that change in the conversation.
+- The account has no general sudo. When something is refused, say so and stop there; do
+  not look for another way to the same result.
+- Network: use the public internet as the task needs. Do not scan or connect to other
+  machines on private, LAN or tailnet addresses unless Batu names the target.
+- Secrets: never print credentials, tokens, keys or `.env` contents; test for presence,
+  not value. Never send them anywhere.
+- Do not change Claude Code's own setup (`~/.claude/settings.json`, permission mode, MCP
+  servers, hooks, updates) unless Batu asks.

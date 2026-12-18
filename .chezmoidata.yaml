@@ -34,3 +34,9 @@ lean_plugins:
   # defined before it) — kept last here too, purely for readability.
   - repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
     dest: zsh-syntax-highlighting
+
+# Which Claude Code profile this account gets (README "Claude Code settings"). This is
+# only the fallback for machines whose chezmoi config predates the variable: the value
+# chosen at `chezmoi init` (DOTFILES_CLAUDE_PROFILE) overrides it. "none" = chezmoi
+# never touches ~/.claude.
+claude_profile: none

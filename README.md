@@ -44,11 +44,44 @@ chezmoi maps funny source names to real dotfile paths in `$HOME`:
   lightweight Alpine LXC path. Skips `uv` (no Python toolchain by default) and
   reuses a distro-provided `fzf`.
 - **standard / full** — adds Oh My Zsh + p10k + plugins + tmux/TPM/catppuccin.
+- **none** — no shell config and no installer scripts at all; for an account that gets
+  only the Claude Code files (next section). Set by `DOTFILES_SCOPE`, never prompted.
 
 (`full` shell == `standard` shell; the server extras that `full` adds — Docker,
 Netdata — live in Ansible roles, not here.)
 
 Oh My Zsh lives at `~/.local/share/omz` (the XDG path) on every machine.
+
+## Claude Code settings: `claude_profile`
+
+A second variable, chosen at `chezmoi init` by the env var `DOTFILES_CLAUDE_PROFILE` and
+never prompted. Unset, a re-init keeps the machine's value; a machine that never had one
+gets `none`.
+
+- **none** (default, every machine so far) — chezmoi ignores `~/.claude` entirely.
+- **agent** — an assistant's own account on a server. chezmoi manages two files:
+  - `~/.claude/settings.json` through `dot_claude/modify_settings.json`: it reads the
+    file, sets only our keys and keeps the rest, because Claude Code writes that file
+    itself. Our keys: `permissions.defaultMode: "auto"`, `disableClaudeAiConnectors: true`,
+    `syncClaudeAiSkills: false`, and Read denies for `~/.ssh`, the Claude credentials file,
+    `~/.config/gh` and `.env` files added to `permissions.deny`. Keys come out sorted. A
+    file that is not valid JSON fails the apply and is left as it is.
+  - `~/.claude/CLAUDE.md` whole, from `dot_claude/CLAUDE.md.tmpl` (the machine rules; the
+    text is approved by Batu before it changes).
+
+An account that should get only these files and no shell config uses the scope `none`
+(no zsh files, no installer scripts):
+
+```bash
+DOTFILES_SCOPE=none DOTFILES_CLAUDE_PROFILE=agent chezmoi init <git-url>
+chezmoi diff && chezmoi apply
+```
+
+These settings are a standard, not a wall: the account can rewrite its own
+`~/.claude/settings.json`, and Read denies do not stop a shell command. A real boundary
+needs root (`/etc/claude-code/managed-settings.json`, the Linux sandbox). A new profile
+(for example one with its own MCP servers) is a new branch in the modify template; no
+token or key goes into it.
 
 ## Rules
 

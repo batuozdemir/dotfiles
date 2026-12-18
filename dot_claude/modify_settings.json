@@ -1,0 +1,28 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Claude Code user settings (~/.claude/settings.json), profile "agent".
+
+  Claude Code writes this file itself (theme, model, hooks added by tools), so chezmoi
+  does not own the whole file: it reads what is there, sets the keys below and keeps
+  every other key. Keys come out sorted by name. A deny entry removed from this list
+  later stays on the hosts that already have it; remove it there by hand.
+*/ -}}
+{{- if ne .claude_profile "agent" -}}
+{{-   fail (printf "unknown claude_profile %q (known: none, agent)" .claude_profile) -}}
+{{- end -}}
+{{- $s := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $s = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $deny := list
+      "Read(~/.ssh/**)"
+      "Read(~/.claude/.credentials.json)"
+      "Read(~/.config/gh/**)"
+      "Read(//**/.env)"
+      "Read(//**/.env.*)" -}}
+{{- $have := dig "permissions" "deny" (list) $s -}}
+{{- $s = setValueAtPath "permissions.deny" (concat $have $deny | uniq) $s -}}
+{{- $s = setValueAtPath "permissions.defaultMode" "auto" $s -}}
+{{- $s = setValueAtPath "disableClaudeAiConnectors" true $s -}}
+{{- $s = setValueAtPath "syncClaudeAiSkills" false $s -}}
+{{ $s | toPrettyJson -}}
