@@ -62,6 +62,6 @@ status: last change 3fff6b5 (2026-12-19, cmux removed after Batu moved to Rex: `
   variable, how to apply non-interactively).
 - Rotating or touching any Groq or zsh-ai key, or the fleet Vault recipe: `README.md`
   "Open work", and `projects/bootstrap/ansible/VAULT.md`. Names only, never values.
-- Anything about how cmux and tmux interact on the fleet: `tools/cmux/README.md` section 14
+- Anything about how cmux and tmux interact on the fleet: `archive/2026-12-19-cmux/README.md` section 14 (cmux retired 2026-12-19)
   "Decision and switch".
 - A dotfiles manager for `tools/` itself (someday, not decided): `README.md` "Open work".
