@@ -99,17 +99,6 @@ claude-gpt() {
   ( source ~/.config/cliproxyapi/claude-gpt.env && claude "$@" )
 }
 
-# `cmux ssh <host>` names the workspace after the host (cmux alone calls it workspace-N).
-# Any other cmux command, or ssh with more arguments, passes through unchanged.
-# See ~/Workspace/tools/cmux/README.md §14.
-cmux() {
-  if [[ $1 == ssh && $# -eq 2 && $2 != -* ]]; then
-    command cmux ssh "$2" --name "$2"
-  else
-    command cmux "$@"
-  fi
-}
-
 # pull <ssh-host> <remote-path>
 #
 # Downloads a file or folder from a remote server (defined in ~/.ssh/config)
@@ -198,5 +187,4 @@ export _ZO_FZF_OPTS="--height 40% --layout=reverse --border --preview 'eza --tre
 alias pis="$HOME/Workspace/workbench/local-ai/pi/pi-sandboxed"
 
 # --- agy: ~/.local/bin/agy (projects/agent-sandbox-check/agy-shim) runs before the real one
-# and denies it every secret-looking file in the current folder. Not a function here: cmux
-# replaces any `agy` function with its own wrapper at the first prompt. ---
+# and denies it every secret-looking file in the current folder. ---
