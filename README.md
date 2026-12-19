@@ -125,8 +125,10 @@ chezmoi diff                            # preview what would change next time
 DOTFILES_SCOPE=standard chezmoi init --apply <git-url>
 ```
 
-`DOTFILES_SCOPE` is checked *first* by `.chezmoi.toml.tmpl`; the interactive prompt
-only appears when it is unset and stdin is a TTY. The git URL is the private remote
+`DOTFILES_SCOPE` is checked *first* by `.chezmoi.toml.tmpl`; unset, a re-init keeps the
+machine's current scope (so the "config file template has changed, run chezmoi init"
+warning is safe to follow); the interactive prompt only appears on a machine with no
+scope yet, when stdin is a TTY. The git URL is the private remote
 Batu creates; the pipeline's `dotfiles` role passes it as `dotfiles_repo`.
 
 ## ★ The load-bearing bit

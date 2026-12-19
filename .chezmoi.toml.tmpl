@@ -3,8 +3,9 @@
 #
 # It decides the install scope. Resolution order:
 #   1. the DOTFILES_SCOPE env var, if set  (this is how the Ansible role passes it)
-#   2. otherwise, an interactive prompt     (when you run `chezmoi init` by hand)
-#   3. otherwise, the default "standard"     (non-interactive with no env var)
+#   2. otherwise, the scope this machine already has (a re-init keeps it)
+#   3. otherwise, an interactive prompt     (when you run `chezmoi init` by hand)
+#   4. otherwise, the default "standard"     (non-interactive with no env var)
 #
 # scope mirrors bootstrap.sh's --minimal/--standard/--full (+ 'lean' for Alpine):
 #   none     = no shell config at all: for an account that gets only the Claude Code
@@ -15,6 +16,9 @@
 #   standard = + Oh My Zsh, powerlevel10k, plugins, tmux + TPM + catppuccin
 #   full     = same shell as standard (server extras live in Ansible, not here)
 {{- $scope := env "DOTFILES_SCOPE" -}}
+{{- if eq $scope "" -}}
+{{-   $scope = get . "scope" | default "" -}}
+{{- end -}}
 {{- if eq $scope "" -}}
 {{-   if stdinIsATTY -}}
 {{-     $scope = promptString "Install scope (minimal | lean | standard | full)" "standard" -}}
